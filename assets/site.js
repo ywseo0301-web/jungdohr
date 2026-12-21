@@ -40,6 +40,12 @@
   var tabs=document.querySelectorAll('.f-tab');
   if(tabs.length){
     var cards=document.querySelectorAll('[data-cat]');
+    // 탭 건수는 카드 수로 자동 계산(HTML의 정적 숫자는 JS가 꺼졌을 때용)
+    tabs.forEach(function(t){
+      var f=t.getAttribute('data-filter');
+      var n=f==='all'?cards.length:document.querySelectorAll('[data-cat="'+f+'"]').length;
+      t.textContent=t.textContent.replace(/\s*\d+\s*$/,'')+' '+n;
+    });
     tabs.forEach(function(t){t.addEventListener('click',function(){
       tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
       var f=t.getAttribute('data-filter');
