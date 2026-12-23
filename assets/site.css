@@ -404,3 +404,15 @@ p a.tel,.ft .info a.tel{display:inline-flex;align-items:center;min-height:44px}
 }
 
 .pf.wide{grid-column:1/-1}.pf.wide img{aspect-ratio:1208/453}
+
+/* 평수별 기본 금액표 */
+.pt{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;max-width:640px;margin-left:auto;margin-right:auto}
+.pt-title{font-size:20px;font-weight:800;color:var(--ink)}
+.pt-sub{font-size:14px;color:var(--muted);margin:4px 0 14px}
+.pt table{width:100%;border-collapse:collapse}
+.pt th{font-size:13px;font-weight:700;color:var(--muted);text-align:left;padding:8px 0;border-bottom:2px solid var(--ink)}
+.pt th:last-child,.pt td:last-child{text-align:right}
+.pt td{font-size:17px;font-weight:700;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+.pt td:last-child{color:var(--blue-d)}
+.pt td small{font-size:13px;font-weight:600;color:var(--muted)}
+.pt-note{font-size:14px;color:var(--body);margin-top:14px;line-height:1.6}
