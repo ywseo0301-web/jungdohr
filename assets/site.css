@@ -248,8 +248,8 @@ section{padding:96px 0}
   .cta-box{grid-template-columns:1fr;padding:36px 26px}
   .faq .ans{padding-right:0}
   body{padding-bottom:76px}
-  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
-  .mbar .btn{min-height:50px;font-size:15px;padding:0 10px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .mbar .btn{min-height:50px;font-size:15px;padding:0 6px;white-space:nowrap}
   .toast{bottom:96px}
 }
 @media (max-width:560px){
