@@ -416,3 +416,5 @@ p a.tel,.ft .info a.tel{display:inline-flex;align-items:center;min-height:44px}
 .pt td:last-child{color:var(--blue-d)}
 .pt td small{font-size:13px;font-weight:600;color:var(--muted)}
 .pt-note{font-size:14px;color:var(--body);margin-top:14px;line-height:1.6}
+
+.ex a{color:var(--blue);text-decoration:underline}
