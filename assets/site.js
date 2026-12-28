@@ -1,5 +1,18 @@
 (function(){
   var PHONE='010-8209-6615';
+  // 문의 버튼 클릭 기록(GA4): 전화·문자·톡톡, 위치별 구분
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||typeof window.gtag!=='function')return;
+    var h=a.getAttribute('href')||'',name=null;
+    if(h.indexOf('tel:')===0)name='click_call';
+    else if(h.indexOf('sms:')===0)name='click_sms';
+    else if(h.indexOf('talk.naver.com')>-1)name='click_talk';
+    else if(h.indexOf('call.html')>-1)name='click_call_page';
+    if(!name)return;
+    var pos=a.closest('.mbar')?'bottom_bar':a.closest('.hd')?'header':a.closest('.hero')?'hero':a.closest('.cta')?'bottom_cta':a.closest('.ct-call')?'contact_card':a.closest('footer')?'footer':'page';
+    window.gtag('event',name,{link_position:pos});
+  },true);
   // before-after slider (main page)
   var r=document.getElementById('baRange');
   if(r){
