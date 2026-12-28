@@ -10,7 +10,7 @@
     else if(h.indexOf('talk.naver.com')>-1)name='click_talk';
     else if(h.indexOf('call.html')>-1)name='click_call_page';
     if(!name)return;
-    var pos=a.closest('.quote')?'quote':a.closest('.mbar')?'bottom_bar':a.closest('.hd')?'header':a.closest('.hero')?'hero':a.closest('.cta')?'bottom_cta':a.closest('.ct-call')?'contact_card':a.closest('footer')?'footer':'page';
+    var pos=a.closest('.lb-act')?'case_zoom':a.closest('.quote')?'quote':a.closest('.mbar')?'bottom_bar':a.closest('.hd')?'header':a.closest('.hero')?'hero':a.closest('.cta')?'bottom_cta':a.closest('.ct-call')?'contact_card':a.closest('footer')?'footer':'page';
     window.gtag('event',name,{link_position:pos});
   },true);
   // before-after slider (main page)
@@ -72,8 +72,19 @@
   var lb=document.getElementById('lightbox');
   if(lb){
     var li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+    var lm=document.getElementById('lbMain'),lcp=document.getElementById('lbCopy'),cur='';
+    var isDesk=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    lb.classList.toggle('desk',isDesk);
+    lm.textContent=isDesk?'이 청소 문의 문구 복사':'이 청소 문자로 문의하기';
+    var caseMsg=function(name){return ['[정도클린 예약문의]','문의 사례: '+name,'1. 지역: ','2. 평수: ','3. 희망 날짜: ','4. 추가 요청: '].join('\n');};
+    var caseCopy=function(){var t=caseMsg(cur);var ok=function(m){var to=document.getElementById('toast');if(to){to.textContent=m;to.classList.add('show');setTimeout(function(){to.classList.remove('show')},3000)}};
+      var done=function(){ok('문의 문구가 복사되었습니다 · 문자나 톡톡에 붙여 넣어 주세요');if(typeof window.gtag==='function')window.gtag('event','case_copy',{link_position:'case_zoom'})};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){ok('복사하지 못했습니다 · 전화 '+PHONE)})}
+      else{var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){ok('복사하지 못했습니다 · 전화 '+PHONE)}document.body.removeChild(x)}};
+    lcp.addEventListener('click',caseCopy);
+    lm.addEventListener('click',function(e){if(isDesk){e.preventDefault();caseCopy()}});
     document.querySelectorAll('[data-zoom]').forEach(function(z){
-      z.addEventListener('click',function(){var im=z.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=z.getAttribute('data-zoom');lb.classList.add('open');document.body.style.overflow='hidden';});
+      z.addEventListener('click',function(){var im=z.querySelector('img');var h=z.closest('.pf').querySelector('h3'),tg=z.closest('.pf').querySelector('.tagpill');cur=h.textContent+(tg?' ('+tg.textContent+')':'');lm.setAttribute('href',isDesk?'#':'sms:'+PHONE+(isIOS?'&':'?')+'body='+encodeURIComponent(caseMsg(cur)));li.src=im.src;li.alt=im.alt;lc.textContent=z.getAttribute('data-zoom');lb.classList.add('open');document.body.style.overflow='hidden';});
     });
     var close=function(){lb.classList.remove('open');li.removeAttribute('src');document.body.style.overflow='';};
     document.getElementById('lbClose').addEventListener('click',close);
