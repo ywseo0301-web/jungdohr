@@ -10,7 +10,7 @@
     else if(h.indexOf('talk.naver.com')>-1)name='click_talk';
     else if(h.indexOf('call.html')>-1)name='click_call_page';
     if(!name)return;
-    var pos=a.closest('.mbar')?'bottom_bar':a.closest('.hd')?'header':a.closest('.hero')?'hero':a.closest('.cta')?'bottom_cta':a.closest('.ct-call')?'contact_card':a.closest('footer')?'footer':'page';
+    var pos=a.closest('.quote')?'quote':a.closest('.mbar')?'bottom_bar':a.closest('.hd')?'header':a.closest('.hero')?'hero':a.closest('.cta')?'bottom_cta':a.closest('.ct-call')?'contact_card':a.closest('footer')?'footer':'page';
     window.gtag('event',name,{link_position:pos});
   },true);
   // before-after slider (main page)
