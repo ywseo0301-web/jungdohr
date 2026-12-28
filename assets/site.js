@@ -65,6 +65,9 @@
       cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-cat')===f);});
     });});
   }
+  // 맨 위로 버튼
+  var tt=document.getElementById('toTop');
+  if(tt){var tf=function(){tt.classList.toggle('show',window.scrollY>700)};window.addEventListener('scroll',tf,{passive:true});tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});tf();}
   // lightbox
   var lb=document.getElementById('lightbox');
   if(lb){

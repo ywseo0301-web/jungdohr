@@ -420,3 +420,11 @@ p a.tel,.ft .info a.tel{display:inline-flex;align-items:center;min-height:44px}
 .ex a{color:var(--blue);text-decoration:underline}
 
 .stat-note{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* 시공사례: 분류 탭 고정 + 맨 위로 버튼 */
+.ftbar{position:sticky;top:76px;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+.ftbar .anchors{margin-top:0}
+.pf-hero{padding-bottom:36px;border-bottom:0}
+.to-top{position:fixed;right:14px;bottom:24px;z-index:55;display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:700;font-family:inherit;box-shadow:0 6px 18px rgba(11,37,64,.15);cursor:pointer}
+.to-top.show{display:block}
+@media (max-width:900px){.ftbar{top:64px}.to-top{bottom:84px}}
